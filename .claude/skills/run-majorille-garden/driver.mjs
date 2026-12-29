@@ -78,6 +78,63 @@ async function checkContentType(name, path, ctPrefix) {
   }
 }
 
+// Both refusals below send a value that fails the *next* validation too
+// (month=zzz, variantIdx=99), so a missing guard can never reach Cal.com or Mollie.
+async function checkAvailabilityRefusal(slug) {
+  const name = `Availability refuses men for ${slug}`;
+  try {
+    const { status, body } = await get(`/api/availability?service=${slug}&audience=men&month=zzz`);
+    if (status === 503) return console.log(`  - ${name}: skipped, Cal.com not configured`);
+    if (status !== 400 || !body.includes('"audience"')) return bad(name, `got ${status} ${body.slice(0, 80)}`);
+    ok(name);
+  } catch (e) {
+    bad(name, `request failed: ${e.message}`);
+  }
+}
+
+// The action id is only in the client bundle (the form renders after a click).
+async function findBookingActionId() {
+  const { body } = await get("/nl/booking");
+  for (const [, src] of body.matchAll(/<script[^>]+src="([^"]+\.js[^"]*)"/g)) {
+    const js = (await get(src)).body;
+    // Production: createServerReference("<id>",…,"name"). Dev: {"<id>":{"name":…}}.
+    const m = js.match(/"([0-9a-f]{40,})"(?::\{"name":|[^"]{0,160})"createBookingPayment"/);
+    if (m) return m[1];
+  }
+  return null;
+}
+
+// Returns the action's error code. variantIdx=99 is never valid.
+async function postBooking(actionId, audience, serviceSlug) {
+  const form = new FormData();
+  const fields = { audience, serviceSlug, variantIdx: "99", email: "smoke@example.com", lang: "nl" };
+  for (const [k, v] of Object.entries(fields)) form.set(`_1_${k}`, v);
+  form.set("0", '[null,"$K1"]');
+  const res = await fetch(`${BASE}/nl/booking`, {
+    method: "POST",
+    headers: { "next-action": actionId, accept: "text/x-component" },
+    body: form,
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+  const body = await res.text();
+  return body.match(/"message":"([^"]*)"/)?.[1] ?? `${res.status} ${body.slice(0, 80)}`;
+}
+
+async function checkBookingRefusal(actionId, slug) {
+  const name = `Booking action refuses men for ${slug}`;
+  try {
+    // Control: women must get past the audience check, or "invalid-audience"
+    // could just mean the server never read our form fields.
+    const women = await postBooking(actionId, "women", slug);
+    if (women !== "invalid-variant") return bad(name, `control: women expected invalid-variant, got ${women}`);
+    const men = await postBooking(actionId, "men", slug);
+    if (men !== "invalid-audience") return bad(name, `expected invalid-audience, got ${men}`);
+    ok(name);
+  } catch (e) {
+    bad(name, `request failed: ${e.message}`);
+  }
+}
+
 async function main() {
   console.log(`\nMajorille Garden smoke test → ${BASE}\n`);
 
@@ -100,6 +157,8 @@ async function main() {
     "Warme Zandbad",
     "Bio Head Spa",
     "Dry Cupping",
+    "Ma Jolie",
+    "Marokkaanse bekkensluiting",
   ]);
   await check("Service detail (NL) — copy + pricing", "/nl/services/bio-head-spa", 200, [
     "Bio Head Spa",
@@ -109,6 +168,20 @@ async function main() {
   await check("Service detail (EN) translation", "/en/services/warme-zandbad-therapie", 200, [
     "Warm Sand Bath",
   ]);
+  await check("Ma Jolie (NL)", "/nl/services/ma-jolie", 200, [
+    "Ma Jolie is een kruidenstoomsessie voor vrouwen.",
+    '"price":"55.00"',
+  ]);
+  await check("Ma Jolie (EN)", "/en/services/ma-jolie", 200, [
+    "Ma Jolie is a herbal steam session for women.",
+  ]);
+  await check("Pelvic closing (NL)", "/nl/services/marokkaanse-bekkensluiting", 200, [
+    "Een traditioneel ritueel van warmte, doek en rust.",
+    '"price":"75.00"',
+  ]);
+  await check("Pelvic closing (EN)", "/en/services/marokkaanse-bekkensluiting", 200, [
+    "A traditional ritual of warmth, cloth and rest.",
+  ]);
   await check("Unknown service → 404", "/nl/services/does-not-exist", 404, []);
 
   console.log("\nBooking (Cal.com)");
@@ -116,6 +189,14 @@ async function main() {
   await check("Booking deep-link preselects service", "/nl/booking?service=bio-head-spa", 200, [
     "Bio Head Spa",
   ]);
+
+  const womenOnly = ["ma-jolie", "marokkaanse-bekkensluiting"];
+  const actionId = await findBookingActionId();
+  if (!actionId) bad("Booking action id in client bundle", "createBookingPayment not found");
+  for (const slug of womenOnly) {
+    await checkAvailabilityRefusal(slug);
+    if (actionId) await checkBookingRefusal(actionId, slug);
+  }
 
   console.log("\nOther pages");
   await check("Contact form", "/nl/contact", 200, ['name="email"', 'name="message"']);
@@ -134,6 +215,10 @@ async function main() {
   await check("sitemap.xml lists routes", "/sitemap.xml", 200, [
     "<loc>",
     "/nl/services/bio-head-spa",
+    "/nl/services/ma-jolie",
+    "/en/services/ma-jolie",
+    "/nl/services/marokkaanse-bekkensluiting",
+    "/en/services/marokkaanse-bekkensluiting",
   ]);
   await check("robots.txt points to sitemap", "/robots.txt", 200, ["Sitemap:", "Disallow: /admin"]);
   await checkContentType("OG image is a PNG", "/nl/opengraph-image", "image/png");
