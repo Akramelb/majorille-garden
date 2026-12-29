@@ -5,7 +5,7 @@ The new Majorille Garden site. Replaces the current JouwWeb site with a Next.js 
 ## Phase 1 — what's here today
 
 - Bilingual NL/EN routing (`/nl/...`, `/en/...`) via Next.js's native `app/[lang]` i18n. NL is the default; English is detected via `Accept-Language`.
-- Home, About, Services index + 8 treatment pages, Booking, Contact, Shop catalog.
+- Home, About, Services index + 10 treatment pages, Booking, Contact, Shop catalog.
 - All content + photos sourced from the live site at https://www.majorillegarden.nl/. Photos live in `public/images/`.
 - Cal.com-powered booking — audience (women/men) + service picker on the left, Cal.com inline embed on the right, deep-linked per treatment and audience.
 - Contact form + newsletter signup write to Supabase via Server Actions. If Supabase env vars are missing, submissions are logged to the server console (so the site doesn't break during local dev).
@@ -129,7 +129,7 @@ app/[lang]/                    bilingual routes
   page.tsx                    home
   about/page.tsx
   services/page.tsx           treatment index
-  services/[slug]/page.tsx    treatment detail (8 services)
+  services/[slug]/page.tsx    treatment detail (10 services)
   booking/page.tsx            Cal.com picker (audience + service)
   contact/page.tsx
   shop/page.tsx

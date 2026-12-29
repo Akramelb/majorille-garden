@@ -780,6 +780,147 @@ export const SERVICES: Service[] = [
       en: "Health is not a destination but a journey that begins with the conscious choices you make on your plate every day.",
     },
   },
+  {
+    slug: "ma-jolie",
+    name: { nl: "Ma Jolie", en: "Ma Jolie" },
+    tagline: {
+      nl: "Een rustmoment met warmte en kruiden, alleen voor vrouwen.",
+      en: "A moment of rest with warmth and herbs, for women only.",
+    },
+    cardImage: "/images/services/ma-jolie/card.jpg",
+    heroImage: "/images/services/ma-jolie/hero.jpg",
+    galleryImages: [
+      "/images/services/ma-jolie/01.jpg",
+      "/images/services/ma-jolie/02.jpg",
+    ],
+    intro: {
+      nl: [
+        "Ma Jolie is een kruidenstoomsessie voor vrouwen. Je zit ontspannen op een verwarmde stoomzitting, gehuld in een doek, terwijl de warmte en de geur van de kruiden hun werk doen.",
+        "Het is een moment voor jezelf: warm, stil en zonder haast.",
+      ],
+      en: [
+        "Ma Jolie is a herbal steam session for women. You sit relaxed on a heated steam seat, wrapped in a cloth, while the warmth and the scent of the herbs do their work.",
+        "It is a moment for yourself: warm, quiet and unhurried.",
+      ],
+    },
+    sections: [
+      {
+        title: { nl: "Wat je kunt verwachten", en: "What you can expect" },
+        body: {
+          nl: [
+            "We bereiden de kruiden en de zitting voor en leggen uit hoe de sessie verloopt. Jij bepaalt hoe warm het voelt; wordt het te heet, dan zeg je het en passen we het direct aan.",
+            "Na afloop is er tijd om rustig bij te komen.",
+          ],
+          en: [
+            "We prepare the herbs and the seat and explain how the session goes. You decide how warm it feels; if it gets too hot, you tell us and we adjust it straight away.",
+            "Afterwards there is time to come round quietly.",
+          ],
+        },
+        image: "/images/services/ma-jolie/02.jpg",
+      },
+      {
+        title: { nl: "Goed om te weten", en: "Good to know" },
+        body: {
+          nl: [
+            "Ma Jolie is een verzorgingsritueel en geen medische behandeling. We beloven geen effect op je gezondheid, je cyclus of je vruchtbaarheid.",
+            "Kom niet stomen als je zwanger bent of dat kunt zijn, tijdens je menstruatie, bij een infectie, koorts, irritatie of wondjes, met een spiraal, bij een allergie voor kruiden, of kort na een bevalling of operatie. Twijfel je of heb je klachten, overleg dan eerst met je huisarts.",
+          ],
+          en: [
+            "Ma Jolie is a care ritual and not a medical treatment. We promise no effect on your health, your cycle or your fertility.",
+            "Do not come for steaming if you are or could be pregnant, during your period, if you have an infection, fever, irritation or small wounds, with an IUD, if you are allergic to herbs, or shortly after giving birth or having surgery. If you are in doubt or have complaints, talk to your GP first.",
+          ],
+        },
+      },
+    ],
+    variants: [
+      {
+        label: { nl: "Sessie", en: "Session" },
+        durationMin: 45,
+        priceCents: 5500,
+      },
+    ],
+    bookingSlug: "ma-jolie",
+    audiences: ["women"],
+    department: "alternatief",
+    closingQuote: {
+      nl: "Warmte, kruiden en een moment dat alleen van jou is.",
+      en: "Warmth, herbs and a moment that is yours alone.",
+    },
+  },
+  {
+    slug: "marokkaanse-bekkensluiting",
+    name: { nl: "Marokkaanse bekkensluiting", en: "Moroccan pelvic closing" },
+    tagline: {
+      nl: "Een traditioneel ritueel van warmte, doek en rust.",
+      en: "A traditional ritual of warmth, cloth and rest.",
+    },
+    cardImage: "/images/services/kafl-el-hawd/card.jpg",
+    heroImage: "/images/services/kafl-el-hawd/hero.jpg",
+    galleryImages: [
+      "/images/services/kafl-el-hawd/02.jpg",
+      "/images/services/kafl-el-hawd/03.jpg",
+      "/images/services/kafl-el-hawd/01.jpg",
+    ],
+    intro: {
+      nl: [
+        "De bekkensluiting is een traditioneel Marokkaans ritueel waarbij je heupen en bekken rustig in een geweven doek worden gewikkeld, met warme kruiden en een zachte massage.",
+        "Het is een moment van warmte en rust, waarin je je gedragen en verzorgd mag voelen. Veel vrouwen kiezen het om hun kraamtijd af te sluiten.",
+      ],
+      en: [
+        "Pelvic closing is a traditional Moroccan ritual in which your hips and pelvis are gently wrapped in a woven cloth, with warm herbs and a soft massage.",
+        "It is a moment of warmth and rest, in which you may feel held and cared for. Many women choose it to close their postpartum period.",
+      ],
+    },
+    sections: [
+      {
+        title: { nl: "Hoe verloopt de behandeling", en: "How the treatment goes" },
+        body: {
+          nl: [
+            "1. Je gaat ontspannen liggen.",
+            "2. We bereiden de behandeling en de doek voor.",
+            "3. De behandelaar brengt de doek aan.",
+            "4. Warme kruiden worden ingepakt en het lichaam wordt gemasseerd.",
+            "5. We sluiten af met een korte rust.",
+          ],
+          en: [
+            "1. You lie down and relax.",
+            "2. We prepare the treatment and the cloth.",
+            "3. The therapist applies the cloth.",
+            "4. Warm herbs are wrapped in and the body is massaged.",
+            "5. We close with a short rest.",
+          ],
+        },
+        image: "/images/services/kafl-el-hawd/02.jpg",
+      },
+      {
+        title: { nl: "Goed om te weten", en: "Good to know" },
+        body: {
+          nl: [
+            "De bekkensluiting is een verzorgingsritueel en geen medische behandeling. We beloven geen effect op herstel, pijn of hormonen.",
+            "Ben je zwanger, kort geleden bevallen, heb je een keizersnede of andere wond die nog niet genezen is, koorts, hevig bloedverlies, een verzakking of een vermoeden van trombose, overleg dan eerst met je verloskundige of arts.",
+          ],
+          en: [
+            "Pelvic closing is a care ritual and not a medical treatment. We promise no effect on recovery, pain or hormones.",
+            "If you are pregnant, have recently given birth, have a caesarean or other wound that has not healed yet, a fever, heavy blood loss, a prolapse or a suspected thrombosis, talk to your midwife or doctor first.",
+          ],
+        },
+      },
+    ],
+    variants: [
+      {
+        label: { nl: "Sessie", en: "Session" },
+        durationMin: 45,
+        priceCents: 7500,
+      },
+    ],
+    bookingSlug: "pelvic-closing",
+    audiences: ["women"],
+    department: "alternatief",
+    closingQuote: {
+      nl: "Een ritueel van welzijn, vertrouwen en ontspanning.",
+      en: "A ritual of well-being, trust and relaxation.",
+    },
+  },
 ];
 
 export const PRODUCTS: Product[] = [

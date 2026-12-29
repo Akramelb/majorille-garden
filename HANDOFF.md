@@ -50,6 +50,10 @@ Men and women have different opening hours, so each treatment needs **two** even
    | Lichaamsscrub | `body-scrub` | `body-scrub-women` | `body-scrub-men` |
    | Dry cupping | `dry-cupping` | `dry-cupping-women` | `dry-cupping-men` |
    | Voedingsadvies | `nutritional-advice` | `nutritional-advice-women` | `nutritional-advice-men` |
+   | Ma Jolie | `ma-jolie` | `ma-jolie-women` | none (women only) |
+   | Marokkaanse bekkensluiting | `pelvic-closing` | `pelvic-closing-women` | none (women only) |
+
+   The last two are 45 minutes each and are not in the counts of 16 and 8. Their events must exist before this version goes live.
 
    (Tip: build all 8 women's events first against the Women schedule, then **Duplicate** each, switch the copy's Availability to the Men schedule, and rename the URL `-women` → `-men`.)
 5. For treatments with multiple durations (60/90/120 min), use Cal.com's **multiple-duration** option on the event type (Event → Duration → "Allow booker to select duration") instead of separate events. Cal.com doesn't take payment — mention prices in the event description.
