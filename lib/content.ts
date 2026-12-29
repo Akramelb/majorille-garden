@@ -813,7 +813,7 @@ export const SERVICES: Service[] = [
           ],
           en: [
             "We prepare the herbs and the seat and explain how the session goes. You decide how warm it feels; if it gets too hot, you tell us and we adjust it straight away.",
-            "Afterwards there is time to come round quietly.",
+            "Afterwards there is time to unwind quietly.",
           ],
         },
         image: "/images/services/ma-jolie/02.jpg",

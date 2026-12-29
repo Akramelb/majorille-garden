@@ -126,6 +126,7 @@ async function checkBookingRefusal(actionId, slug) {
     // Control: women must get past the audience check, or "invalid-audience"
     // could just mean the server never read our form fields.
     const women = await postBooking(actionId, "women", slug);
+    if (women === "rate-limited") return console.log(`  - ${name}: skipped, rate limited`);
     if (women !== "invalid-variant") return bad(name, `control: women expected invalid-variant, got ${women}`);
     const men = await postBooking(actionId, "men", slug);
     if (men !== "invalid-audience") return bad(name, `expected invalid-audience, got ${men}`);
