@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 
-import { SERVICES } from "@/lib/content";
+import { SERVICES, servesAudience } from "@/lib/content";
 import {
   centsToEuroString,
   getMollieClient,
@@ -76,6 +76,9 @@ export async function createBookingPayment(
   const service = SERVICES.find((s) => s.slug === serviceSlug);
   if (!service) {
     return { ok: false, message: "unknown-service" };
+  }
+  if (!servesAudience(service, audience)) {
+    return { ok: false, message: "invalid-audience" };
   }
 
   const variantIdx = Number(variantIdxRaw);

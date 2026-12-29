@@ -31,6 +31,9 @@ export type Service = {
   // per-audience: `<bookingSlug>-women` and `<bookingSlug>-men`, each attached to
   // the matching availability schedule (Women vs Men hours).
   bookingSlug: string;
+  // Audiences this treatment is offered to. Leave out for both. Every audience
+  // offered needs its own Cal.com event type.
+  audiences?: Audience[];
   // Which of the two departments the treatment is listed under. Presentation
   // only: grouping on /services and in the booking picker. Cal.com never sees it.
   department: Department;
@@ -121,6 +124,14 @@ export function calLinkForService(
   audience: Audience,
 ): string {
   return `${SITE.calUsername}/${service.bookingSlug}-${audience}`;
+}
+
+/** Whether a treatment is offered to this audience; no `audiences` means both. */
+export function servesAudience(
+  service: Pick<Service, "audiences">,
+  audience: Audience,
+): boolean {
+  return service.audiences?.includes(audience) ?? true;
 }
 
 /**

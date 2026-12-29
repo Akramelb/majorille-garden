@@ -9,6 +9,7 @@ import {
   SITE,
   formatPriceEUR,
   localized,
+  servesAudience,
   servicesByDepartment,
   type Audience,
   type Service,
@@ -159,7 +160,10 @@ export function BookingForm({
               <button
                 key={a.value}
                 type="button"
-                onClick={() => setAudience(a.value)}
+                onClick={() => {
+                  setAudience(a.value);
+                  if (service && !servesAudience(service, a.value)) setService(null);
+                }}
                 aria-pressed={audience === a.value}
                 className={clsx(
                   "flex items-center justify-center gap-2 px-4 py-3 border transition-all",
@@ -189,30 +193,32 @@ export function BookingForm({
                   {localized(d.name, locale)}
                 </p>
                 <div className="space-y-2">
-                  {d.services.map((s) => (
-                    <button
-                      key={s.slug}
-                      type="button"
-                      onClick={() => {
-                        setService(s);
-                        setVariantIdx(0);
-                      }}
-                      aria-pressed={service?.slug === s.slug}
-                      className={clsx(
-                        "w-full text-left flex items-center justify-between gap-3 px-4 py-3 border transition-all min-w-0",
-                        service?.slug === s.slug
-                          ? "border-deep-brown bg-deep-brown text-cream"
-                          : "border-border bg-cream text-deep-brown hover:border-deep-brown",
-                      )}
-                    >
-                      <span className="serif text-base break-words min-w-0">
-                        {localized(s.name, locale)}
-                      </span>
-                      {service?.slug === s.slug && (
-                        <Check size={14} className="text-cream shrink-0" aria-hidden="true" />
-                      )}
-                    </button>
-                  ))}
+                  {d.services
+                    .filter((s) => !audience || servesAudience(s, audience))
+                    .map((s) => (
+                      <button
+                        key={s.slug}
+                        type="button"
+                        onClick={() => {
+                          setService(s);
+                          setVariantIdx(0);
+                        }}
+                        aria-pressed={service?.slug === s.slug}
+                        className={clsx(
+                          "w-full text-left flex items-center justify-between gap-3 px-4 py-3 border transition-all min-w-0",
+                          service?.slug === s.slug
+                            ? "border-deep-brown bg-deep-brown text-cream"
+                            : "border-border bg-cream text-deep-brown hover:border-deep-brown",
+                        )}
+                      >
+                        <span className="serif text-base break-words min-w-0">
+                          {localized(s.name, locale)}
+                        </span>
+                        {service?.slug === s.slug && (
+                          <Check size={14} className="text-cream shrink-0" aria-hidden="true" />
+                        )}
+                      </button>
+                    ))}
                 </div>
               </div>
             ))}

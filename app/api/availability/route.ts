@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
-import { SERVICES, SITE } from "@/lib/content";
+import {
+  SERVICES,
+  SITE,
+  servesAudience,
+  type Audience,
+} from "@/lib/content";
 import { checkRateLimit } from "@/lib/ratelimit";
 
 const MONTH_RE = /^(\d{4})-(0[1-9]|1[0-2])$/;
@@ -44,7 +49,12 @@ export async function GET(request: Request) {
 
   const service = SERVICES.find((s) => s.slug === serviceSlug);
   if (!service) return bad("service");
-  if (!(AUDIENCES as readonly string[]).includes(audience)) return bad("audience");
+  if (
+    !(AUDIENCES as readonly string[]).includes(audience) ||
+    !servesAudience(service, audience as Audience)
+  ) {
+    return bad("audience");
+  }
   const match = MONTH_RE.exec(month);
   if (!match) return bad("month");
 
