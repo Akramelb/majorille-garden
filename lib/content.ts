@@ -782,10 +782,10 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "ma-jolie",
-    name: { nl: "Ma Jolie", en: "Ma Jolie" },
+    name: { nl: "Ma Jolie / Baarmoederstomen", en: "Ma Jolie / Womb steaming" },
     tagline: {
-      nl: "Een rustmoment met warmte en kruiden, alleen voor vrouwen.",
-      en: "A moment of rest with warmth and herbs, for women only.",
+      nl: "Baarmoederstomen met warme kruiden, een rustmoment alleen voor vrouwen.",
+      en: "Womb steaming with warm herbs, a moment of rest for women only.",
     },
     cardImage: "/images/services/ma-jolie/card.jpg",
     heroImage: "/images/services/ma-jolie/hero.jpg",
