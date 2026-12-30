@@ -36,7 +36,7 @@ export const PRIVACY: Record<Locale, { title: string; updated: string; sections:
         heading: "Welke gegevens wij verzamelen",
         body: [
           "Wij verzamelen alleen de gegevens die u zelf bij ons achterlaat: uw naam, e-mailadres, telefoonnummer en bericht via het contactformulier, en uw e-mailadres bij aanmelding voor onze nieuwsbrief.",
-          "Bij een reservering via de website bewaren wij uw e-mailadres en, als u die invult, uw naam en telefoonnummer. Daarbij bewaren wij welke behandeling u kiest, of u bij de vrouwen- of de mannenafdeling boekt, het bedrag en of de betaling is gelukt. De betaling verloopt via Mollie; de naam van de behandeling staat in de omschrijving van de betaling. Daarna kiest u een tijdstip via Cal.com. Cal.com verwerkt de daar ingevulde gegevens conform haar eigen privacybeleid.",
+          "Bij een reservering via de website bewaren wij uw e-mailadres en, als u die invult, uw naam en telefoonnummer. Daarbij bewaren wij welke behandeling u kiest, of u bij de vrouwen- of de mannenafdeling boekt, het bedrag en of de betaling is gelukt. De betaling verloopt via Mollie; in de omschrijving van de betaling staat niet welke behandeling u boekt. Daarna kiest u een tijdstip via Cal.com. Cal.com verwerkt de daar ingevulde gegevens conform haar eigen privacybeleid.",
           "Plaatst u een review, dan bewaren wij de naam die u opgeeft, uw beoordeling en de tekst van uw review.",
         ],
       },
@@ -100,7 +100,7 @@ export const PRIVACY: Record<Locale, { title: string; updated: string; sections:
         heading: "Information we collect",
         body: [
           "We only collect information you provide directly: your name, email, phone, and message through the contact form, and your email when you sign up for our newsletter.",
-          "When you book through the website we store your email address and, if you fill them in, your name and phone number. We also store which treatment you choose, whether you book with the women's or the men's department, the amount, and whether the payment succeeded. Payment is handled by Mollie; the name of the treatment appears in the payment description. You then choose a time through Cal.com, which processes the data you enter there in line with its own privacy policy.",
+          "When you book through the website we store your email address and, if you fill them in, your name and phone number. We also store which treatment you choose, whether you book with the women's or the men's department, the amount, and whether the payment succeeded. Payment is handled by Mollie; the payment description does not say which treatment you book. You then choose a time through Cal.com, which processes the data you enter there in line with its own privacy policy.",
           "If you leave a review, we store the name you give, your rating and the text of your review.",
         ],
       },
