@@ -148,7 +148,8 @@ export async function createBookingPayment(
     const mollie = getMollieClient();
     const payment = await mollie.payments.create({
       amount: { value: centsToEuroString(amountCents), currency: "EUR" },
-      description: `Majorille Garden – ${service.name.nl} (${audience})${promo ? ` – ${promo.code}` : ""}`,
+      // Neutral on purpose: this text lands on the guest's bank statement.
+      description: `Majorille Garden – behandeling${promo ? ` – ${promo.code}` : ""}`,
       redirectUrl: `${siteUrl()}/${lang}/booking/return?orderId=${order.id}${returnToken}`,
       webhookUrl: `${siteUrl()}/api/mollie/webhook`,
       metadata: { orderId: order.id, kind: "booking" },
