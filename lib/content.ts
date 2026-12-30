@@ -795,12 +795,12 @@ export const SERVICES: Service[] = [
     ],
     intro: {
       nl: [
-        "Ma Jolie is een kruidenstoomsessie voor vrouwen. Je zit ontspannen op een verwarmde stoomzitting, gehuld in een doek, terwijl de warmte en de geur van de kruiden hun werk doen.",
-        "Het is een moment voor jezelf: warm, stil en zonder haast.",
+        "Ma Jolie is een kruidenstoomsessie voor vrouwen. Je zit ontspannen op een verwarmde stoomzitting, gehuld in een doek, in de warmte en de geur van de kruiden.",
+        "Je hoeft niets. Het is warm en stil, en niemand heeft haast.",
       ],
       en: [
-        "Ma Jolie is a herbal steam session for women. You sit relaxed on a heated steam seat, wrapped in a cloth, while the warmth and the scent of the herbs do their work.",
-        "It is a moment for yourself: warm, quiet and unhurried.",
+        "Ma Jolie is a herbal steam session for women. You sit relaxed on a heated steam seat, wrapped in a cloth, in the warmth and scent of the herbs.",
+        "There is nothing you need to do. It is warm and quiet, and nobody is in a hurry.",
       ],
     },
     sections: [
@@ -843,16 +843,16 @@ export const SERVICES: Service[] = [
     audiences: ["women"],
     department: "alternatief",
     closingQuote: {
-      nl: "Warmte, kruiden en een moment dat alleen van jou is.",
-      en: "Warmth, herbs and a moment that is yours alone.",
+      nl: "Drie kwartier warmte die alleen van jou is.",
+      en: "Forty-five minutes of warmth that is yours alone.",
     },
   },
   {
     slug: "marokkaanse-bekkensluiting",
     name: { nl: "Marokkaanse bekkensluiting", en: "Moroccan pelvic closing" },
     tagline: {
-      nl: "Een traditioneel ritueel van warmte, doek en rust.",
-      en: "A traditional ritual of warmth, cloth and rest.",
+      nl: "Een traditioneel ritueel met een geweven doek en warme kruiden.",
+      en: "A traditional ritual with a woven cloth and warm herbs.",
     },
     cardImage: "/images/services/kafl-el-hawd/card.jpg",
     heroImage: "/images/services/kafl-el-hawd/hero.jpg",
@@ -864,11 +864,11 @@ export const SERVICES: Service[] = [
     intro: {
       nl: [
         "De bekkensluiting is een traditioneel Marokkaans ritueel waarbij je heupen en bekken rustig in een geweven doek worden gewikkeld, met warme kruiden en een zachte massage.",
-        "Het is een moment van warmte en rust, waarin je je gedragen en verzorgd mag voelen. Veel vrouwen kiezen het om hun kraamtijd af te sluiten.",
+        "De doek zit stevig en warm om je heen. Van oudsher sluit dit ritueel de kraamtijd af.",
       ],
       en: [
         "Pelvic closing is a traditional Moroccan ritual in which your hips and pelvis are gently wrapped in a woven cloth, with warm herbs and a soft massage.",
-        "It is a moment of warmth and rest, in which you may feel held and cared for. Many women choose it to close their postpartum period.",
+        "The cloth sits firm and warm around you. Traditionally this ritual closes the postpartum period.",
       ],
     },
     sections: [
@@ -917,8 +917,8 @@ export const SERVICES: Service[] = [
     audiences: ["women"],
     department: "alternatief",
     closingQuote: {
-      nl: "Een ritueel van welzijn, vertrouwen en ontspanning.",
-      en: "A ritual of well-being, trust and relaxation.",
+      nl: "Even stilstaan, warm ingepakt.",
+      en: "A pause, warmly wrapped.",
     },
   },
 ];
