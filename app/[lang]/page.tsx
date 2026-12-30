@@ -266,30 +266,6 @@ export default async function Home(props: PageProps<"/[lang]">) {
               </div>
             </div>
           </div>
-
-          {/* LOYALTY BONUS — Lunasea Luxe voetenbad + massage */}
-          <div className="reveal-scroll mt-10 lg:mt-14 border border-gold/20 grid md:grid-cols-[1fr_2fr] gap-6 lg:gap-10 items-center p-6 lg:p-8">
-            <div className="relative aspect-[4/3] overflow-hidden bg-cream/5">
-              <Image
-                src="/images/promo/lunasea-voetenbad.webp"
-                alt={dict.loyaltyBonus.title}
-                fill
-                sizes="(min-width:768px) 30vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-            <div>
-              <p className="text-[0.68rem] uppercase tracking-[0.28em] text-terracotta">
-                {dict.loyaltyBonus.eyebrow}
-              </p>
-              <h3 className="mt-3 display text-2xl lg:text-3xl text-cream leading-tight">
-                {dict.loyaltyBonus.title}
-              </h3>
-              <p className="mt-3 text-cream/65 leading-relaxed text-sm lg:text-base">
-                {dict.loyaltyBonus.body}
-              </p>
-            </div>
-          </div>
         </Container>
       </section>
 
