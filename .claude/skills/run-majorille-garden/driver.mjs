@@ -177,11 +177,11 @@ async function main() {
     "Ma Jolie is a herbal steam session for women.",
   ]);
   await check("Pelvic closing (NL)", "/nl/services/marokkaanse-bekkensluiting", 200, [
-    "Een traditioneel ritueel van warmte, doek en rust.",
+    "Een traditioneel ritueel met een geweven doek en warme kruiden.",
     '"price":"75.00"',
   ]);
   await check("Pelvic closing (EN)", "/en/services/marokkaanse-bekkensluiting", 200, [
-    "A traditional ritual of warmth, cloth and rest.",
+    "A traditional ritual with a woven cloth and warm herbs.",
   ]);
   await check("Unknown service → 404", "/nl/services/does-not-exist", 404, []);
 
