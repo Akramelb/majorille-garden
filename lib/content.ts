@@ -590,63 +590,6 @@ export const SERVICES: Service[] = [
     department: "wellness",
   },
   {
-    slug: "lichaam-scrub",
-    name: { nl: "Lichaamsscrub", en: "Body Scrub" },
-    tagline: {
-      nl: "Een traditionele scrub die de huid zuivert en doet stralen.",
-      en: "A traditional scrub that purifies the skin and brings it back to life.",
-    },
-    cardImage: "/images/services/lichaam-scrub/card.jpg",
-    heroImage: "/images/services/lichaam-scrub/hero.jpg",
-    galleryImages: [
-      "/images/services/lichaam-scrub/01.jpg",
-      "/images/services/lichaam-scrub/02.jpg",
-    ],
-    intro: {
-      nl: [
-        "Bij Majorille Garden bieden we scrubs die zorgvuldig zijn samengesteld om uw huid te vernieuwen en te revitaliseren. Onze unieke formules combineren de kracht van de natuur met de expertise van traditionele schoonheidsrituelen.",
-      ],
-      en: [
-        "Majorille Garden's scrubs are carefully composed to renew and revitalise the skin: natural ingredients meet centuries of beauty ritual.",
-      ],
-    },
-    sections: [
-      {
-        title: { nl: "De kunst van exfoliatie", en: "The art of exfoliation" },
-        body: {
-          nl: [
-            "Onze scrubs zijn een complete zintuiglijke ervaring. De zachte maar effectieve exfoliatie verwijdert dode huidcellen, stimuleert huidvernieuwing en onthult een zachtere, helderdere huid. De voedende ingrediënten laten een aangenaam, langdurig comfortabel gevoel achter.",
-          ],
-          en: [
-            "A complete sensory experience. Gentle yet effective exfoliation lifts away dead cells, stimulates renewal, and reveals softer, brighter skin. The nourishing ingredients leave a lasting feeling of comfort.",
-          ],
-        },
-        image: "/images/services/lichaam-scrub/01.jpg",
-      },
-      {
-        title: { nl: "De kracht van de natuur", en: "The power of nature" },
-        body: {
-          nl: [
-            "Onze scrubs bevatten een rijke mix van natuurlijke en biologische ingrediënten: voedende kokosolie, verzachtende honing, kalmerende lavendel en revitaliserend zeezout. Samen hydrateren, beschermen en herstellen ze de huid, terwijl een subtiele geur en zijdezachte textuur de behandeling tot een echte rustmoment maken.",
-          ],
-          en: [
-            "A rich blend of natural, organic ingredients: nourishing coconut oil, soothing honey, calming lavender, and revitalising sea salt. Together they hydrate, protect, and restore, with a subtle scent and silky finish that turns the treatment into a true moment of pause.",
-          ],
-        },
-        image: "/images/services/lichaam-scrub/02.jpg",
-      },
-    ],
-    variants: [
-      {
-        label: { nl: "Traditionele scrub", en: "Traditional scrub" },
-        durationMin: 60,
-        priceCents: 6700,
-      },
-    ],
-    bookingSlug: "body-scrub",
-    department: "wellness",
-  },
-  {
     slug: "dry-cupping",
     name: { nl: "Dry Cupping", en: "Dry Cupping" },
     tagline: {
@@ -989,8 +932,8 @@ export const FAQS: FAQ[] = [
       en: "What kinds of treatments do you offer?",
     },
     answer: {
-      nl: "Wij combineren traditionele Marokkaanse rituelen met biologische producten: onder andere warme zandbad-therapie, traditionele massage, bio head spa, hete steen massage, kruidenstempel massage, lichaamsscrub, dry cupping en voedingsadvies.",
-      en: "We combine traditional Moroccan rituals with organic products, including warm sand bath therapy, traditional massage, bio head spa, hot stone, herbal stamp, body scrub, dry cupping and nutritional advice.",
+      nl: "Wij combineren traditionele Marokkaanse rituelen met biologische producten: onder andere warme zandbad-therapie, traditionele massage, bio head spa, hete steen massage, kruidenstempel massage, dry cupping en voedingsadvies.",
+      en: "We combine traditional Moroccan rituals with organic products, including warm sand bath therapy, traditional massage, bio head spa, hot stone, herbal stamp, dry cupping and nutritional advice.",
     },
   },
   {
@@ -1049,8 +992,8 @@ export const FAQS: FAQ[] = [
       en: "What should I bring or prepare?",
     },
     answer: {
-      nl: "Niets bijzonders. Kom uitgerust en op tijd; wij zorgen voor handdoeken, badjas en alle oliën. Voor de zandbad-therapie en lichaamsscrub raden wij comfortabele kleding aan voor erna.",
-      en: "Nothing in particular. Come rested and on time; we provide towels, a robe, and all oils. For the sand bath and body scrub we recommend comfortable clothing for afterwards.",
+      nl: "Niets bijzonders. Kom uitgerust en op tijd; wij zorgen voor handdoeken, badjas en alle oliën. Voor de zandbad-therapie raden wij comfortabele kleding aan voor erna.",
+      en: "Nothing in particular. Come rested and on time; we provide towels, a robe, and all oils. For the sand bath we recommend comfortable clothing for afterwards.",
     },
   },
   {

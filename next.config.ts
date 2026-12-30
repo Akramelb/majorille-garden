@@ -30,6 +30,16 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "100kb",
     },
   },
+  async redirects() {
+    return [
+      // Lichaamsscrub is no longer offered; keep old links out of a 404.
+      {
+        source: "/:lang(nl|en)/services/lichaam-scrub",
+        destination: "/:lang/services",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

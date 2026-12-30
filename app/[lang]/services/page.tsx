@@ -16,8 +16,8 @@ export async function generateMetadata(
     title: lang === "nl" ? "Behandelingen" : "Treatments",
     description:
       lang === "nl"
-        ? "Onze behandelingen: warme zandbad, bio head spa, traditionele massage, hete steen, kruidenstempel, lichaamsscrub, dry cupping en voedingsadvies."
-        : "Our treatments: warm sand bath, bio head spa, traditional massage, hot stone, herbal stamp, body scrub, dry cupping, and nutritional advice.",
+        ? "Onze behandelingen: warme zandbad, bio head spa, traditionele massage, hete steen, kruidenstempel, dry cupping en voedingsadvies."
+        : "Our treatments: warm sand bath, bio head spa, traditional massage, hot stone, herbal stamp, dry cupping, and nutritional advice.",
   });
 }
 

@@ -39,7 +39,7 @@ Page components are async and start with `const { lang } = await props.params;` 
 
 ### Services are data-driven
 
-The 10 treatment detail pages are a single `[slug]` route ([app/[lang]/services/[slug]/page.tsx](app/[lang]/services/[slug]/page.tsx)) statically generated from the `SERVICES` array in [lib/content.ts](lib/content.ts). Adding a service = adding an entry to that array (with `slug`, `cardImage`, `heroImage`, `galleryImages`, `intro`, `sections`, `variants`, `bookingSlug`) — no new page file.
+The 9 treatment detail pages are a single `[slug]` route ([app/[lang]/services/[slug]/page.tsx](app/[lang]/services/[slug]/page.tsx)) statically generated from the `SERVICES` array in [lib/content.ts](lib/content.ts). Adding a service = adding an entry to that array (with `slug`, `cardImage`, `heroImage`, `galleryImages`, `intro`, `sections`, `variants`, `bookingSlug`) — no new page file.
 
 ### Bookings — Cal.com (free tier) split by audience
 
@@ -105,7 +105,7 @@ Photos live under `public/images/<section>/...`. Service galleries follow `publi
 
 ### Phase 1 — shipped
 
-- Bilingual marketing site, 10 service pages, contact + newsletter Server Actions, review-submission flow, SEO/JSON-LD, cookie banner, OG images, legal pages ([lib/legal.ts](lib/legal.ts)).
+- Bilingual marketing site, 9 service pages, contact + newsletter Server Actions, review-submission flow, SEO/JSON-LD, cookie banner, OG images, legal pages ([lib/legal.ts](lib/legal.ts)).
 - **Cal.com bookings** — inline embed at [app/[lang]/booking/page.tsx](app/[lang]/booking/page.tsx) via [components/sections/BookingForm.tsx](components/sections/BookingForm.tsx), deep-linked per treatment + audience. Free tier, no payment at this stage.
 - **Resend owner notifications** — wired into contact + review Server Actions; auto-activates when `RESEND_API_KEY` + `NOTIFY_TO` are set.
 - **Vercel analytics + Speed Insights** — instrumented in the public root layout.
