@@ -3,7 +3,7 @@
 import { useActionState, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { clsx } from "clsx";
-import { Check } from "lucide-react";
+import { Check, Info } from "lucide-react";
 import {
   SERVICES,
   SITE,
@@ -196,28 +196,48 @@ export function BookingForm({
                   {d.services
                     .filter((s) => !audience || servesAudience(s, audience))
                     .map((s) => (
-                      <button
-                        key={s.slug}
-                        type="button"
-                        onClick={() => {
-                          setService(s);
-                          setVariantIdx(0);
-                        }}
-                        aria-pressed={service?.slug === s.slug}
-                        className={clsx(
-                          "w-full text-left flex items-center justify-between gap-3 px-4 py-3 border transition-all min-w-0",
-                          service?.slug === s.slug
-                            ? "border-deep-brown bg-deep-brown text-cream"
-                            : "border-border bg-cream text-deep-brown hover:border-deep-brown",
-                        )}
-                      >
-                        <span className="serif text-base break-words min-w-0">
-                          {localized(s.name, locale)}
-                        </span>
+                      <div key={s.slug} className="flex items-stretch gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setService(s);
+                            setVariantIdx(0);
+                          }}
+                          aria-pressed={service?.slug === s.slug}
+                          className={clsx(
+                            "flex-1 text-left flex items-center justify-between gap-3 px-4 py-3 border transition-all min-w-0",
+                            service?.slug === s.slug
+                              ? "border-deep-brown bg-deep-brown text-cream"
+                              : "border-border bg-cream text-deep-brown hover:border-deep-brown",
+                          )}
+                        >
+                          <span className="serif text-base break-words min-w-0">
+                            {localized(s.name, locale)}
+                          </span>
+                          {service?.slug === s.slug && (
+                            <Check size={14} className="text-cream shrink-0" aria-hidden="true" />
+                          )}
+                        </button>
                         {service?.slug === s.slug && (
-                          <Check size={14} className="text-cream shrink-0" aria-hidden="true" />
+                          <span className="group/info relative flex">
+                            <button
+                              type="button"
+                              aria-label={`${locale === "nl" ? "Uitleg over" : "About"} ${localized(s.name, locale)}`}
+                              aria-describedby={`info-${s.slug}`}
+                              className="flex items-center justify-center w-11 border border-border bg-cream text-deep-brown hover:border-deep-brown focus-visible:border-deep-brown"
+                            >
+                              <Info size={16} aria-hidden="true" />
+                            </button>
+                            <span
+                              id={`info-${s.slug}`}
+                              role="tooltip"
+                              className="pointer-events-none absolute right-0 bottom-full mb-2 w-64 max-w-[80vw] bg-deep-brown text-cream text-sm leading-relaxed px-4 py-3 shadow-lg opacity-0 invisible transition-opacity group-hover/info:opacity-100 group-hover/info:visible group-focus-within/info:opacity-100 group-focus-within/info:visible z-10"
+                            >
+                              {localized(s.tagline, locale)}
+                            </span>
+                          </span>
                         )}
-                      </button>
+                      </div>
                     ))}
                 </div>
               </div>
